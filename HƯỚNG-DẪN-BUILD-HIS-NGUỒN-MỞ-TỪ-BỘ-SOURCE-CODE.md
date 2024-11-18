@@ -1,22 +1,39 @@
 
 # Tải các thành phần source code của His nguồn mở
 
-Tải bộ source code His nguồn mở bằng link: https://github.com/Vietsens/hisnguonmo.git
+- Clone source code	từ git: mở windows powershell và thực hiện chạy các lệnh sau
+  > Tạo sẵn folder HISNGUONMO để lưu source code tải về và chạy lệnh bên dưới để clone về máy
+  ```shell	
+	git clone https://github.com/Vietsens/hisnguonmo.git
+  ```  	
+	
+  
+  > Tải các thư viện bản build sẵn với phiên bản tương thích về lưu trong folder LIB ở trên máy
+	```shell	
+		$zipUrl = "http://fsstest.onelink.vn/Upload/HIS/HisNguonMo/lib_extend.zip"
+		$zipPath = "E:\HisNguonMo\hisnguonmo\lib\lib_extend.zip"
+		$extractPath = "E:\HisNguonMo\hisnguonmo\lib"
 
-Tải folder thư viện từ link: https://github.com/Vietsens/lib.git
+		# Tải file zip
+		Invoke-WebRequest -Uri $zipUrl -OutFile $zipPath
 
-Lưu ý: sau khi tải xong cần để 2 folder chứa source code His nguồn mở và folder Lib ngang hàng nhau, nếu không sẽ phát sinh lỗi. Folder sau khi tải về tổ chức như sau:
+		# Giải nén file zip
+		Expand-Archive -Path $zipPath -DestinationPath $extractPath
+		
+		# Xóa file zip sau khi giải nén
+		Remove-Item -Path $zipPath
+	```    
+  
+  
+- Sau khi clone các git cần thiết về tổ chức folder theo cây folder như sau:
 
-++HISNGUONMO
-
-++++HIS
-
-++++UC
-
-++++MPS
-
-++LIB
-
+	++ hisnguonmo  
+	++++++++ HIS  
+	++++++++ UC  
+	++++++++ MPS  
+	++++++++ Common  
+	++ lib  
+	
 # Cách thức build
 
 Sử dụng bộ công cụ Microsoft Build Engine(MSBuild) là một nền tảng để xây dựng và build các ứng dụng, là bộ công cụ mã nguồn mở và miễn phí của Microsoft (https://en.wikipedia.org/wiki/MSBuild).
@@ -83,8 +100,6 @@ Sau khi build xong tổ chức lại folder chạy của dự án như sau:
 Copy các thành phần đã build của phiên bản product tương ứng với bộ source code gồm: folder en, vi, Img, x64, x86, Plugins, Tmp,…
 
 Các file ConfigSystem.xml, APP.ico,… vào bộ source code đã build ra
-
-Các folder /file trên có thể tải về từ link sau: https://github.com/Vietsens/hisnguonmo_extend.git
 
 Sau đó xóa các file dư thừa .pdb và đồng thời copy các file dll bên ngoài vào folder ReferencedAssemblies chỉ để lại 1 số file theo cấu trúc như sau
 
